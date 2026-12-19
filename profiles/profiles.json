@@ -148,6 +148,30 @@
           "default": "@system"
         }
       ]
+    },
+    {
+      "id": "tcl_mt58__bt_rc833_u1",
+      "title": "TCL Smart TV (MediaTek)",
+      "notes": "Tested: Smart TV Pro, product G08_4K_GB (device G08, MediaTek mt5896, Android 14; report #10). Model number and series are not known yet, so the product code is kept as it is. Live TV, program guide and factory functions are not verified. Bluetooth remote BT_RC833_U1 (vendor 0x0417, product 0x0304) seen on a TCL Smart TV Pro (G08_4K_GB, MediaTek mt5896, Android 14). Only the Netflix button (keycode 4062, scan code 0xf0) is known so far; the other buttons of this remote are not yet reported.",
+      "match": {
+        "brand": [
+          "TCL"
+        ],
+        "remotes": [
+          {
+            "name": "BT_RC833_U1",
+            "vendor": "0x0417",
+            "product": "0x0304"
+          }
+        ]
+      },
+      "keys": [
+        {
+          "key": "4062",
+          "type": "netflix",
+          "default": "@system"
+        }
+      ]
     }
   ]
 }

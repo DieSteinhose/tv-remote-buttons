@@ -23,6 +23,7 @@ report, extends the profiles and this list, and opens a pull request.
 |---|---|---|---|
 | [CHiQ remote TVC0GWBT](#chiq_tvc0gwbt) | `chiq_tvc0gwbt` | [CHiQ Google TV](#chiq_mt58) | 11 |
 | [Philips remote (TP Vision)](#philips_tpv_rc) | `philips_tpv_rc` | [Philips TV](#philips_tpv) | 4 |
+| [Bluetooth remote BT_RC833_U1](#bt_rc833_u1) | `bt_rc833_u1` | [TCL TV](#tcl_mt58) | 1 |
 
 ### chiq_tvc0gwbt
 
@@ -71,12 +72,27 @@ the CHiQ TV.
 Notes: the TV button (scan code `0x2ff`) and the microphone (`0xd9`) both send keycode 811 and can
 only be assigned together; by default both keep their factory function.
 
+### bt_rc833_u1
+
+**Bluetooth remote BT_RC833_U1** - Bluetooth input device `BT_RC833_U1` (vendor `0x0417`, product
+`0x0304`)
+
+- Tested with: [TCL Smart TV](#tcl_mt58) Smart TV Pro (product G08_4K_GB; report #10)
+
+| Button | Key | Type | Default |
+|---|---|---|---|
+| Netflix | `4062` | netflix | factory |
+
+Notes: only the Netflix button (scan code `0xf0`) has been reported so far; the other buttons of
+this remote are not known yet.
+
 ## TVs
 
 | TV | Profile | Tested series (sizes) | Remotes |
 |---|---|---|---|
 | [CHiQ Google TV (MediaTek)](#chiq_mt58) | `chiq_mt58` | GTVU65 | [TVC0GWBT](#chiq_tvc0gwbt) |
 | [Philips TV (TP Vision)](#philips_tpv) | `philips_tpv` | OLED888 (65″) | [Philips remote](#philips_tpv_rc) |
+| [TCL Smart TV (MediaTek)](#tcl_mt58) | `tcl_mt58` | Smart TV Pro (product G08_4K_GB) | [BT_RC833_U1](#bt_rc833_u1) |
 
 ### chiq_mt58
 
@@ -99,3 +115,14 @@ only be assigned together; by default both keep their factory function.
 Notes: the app buttons are Philips "global keys": the TV still runs their factory function (for
 example the Play Store page of a disabled app) even when the app intercepts them, so a different
 target may be covered by the factory app.
+
+### tcl_mt58
+
+**TCL Smart TV (MediaTek)** - brand TCL
+
+- Tested: Smart TV Pro, product code G08_4K_GB (device G08, MediaTek mt5896, Android 14; report #10).
+  The model number and series are not known yet, so the product code is listed as it is.
+- Live TV, program guide: not verified yet
+- Remotes: [BT_RC833_U1](#bt_rc833_u1)
+
+Notes: no live TV or guide target is set for this TV yet.
